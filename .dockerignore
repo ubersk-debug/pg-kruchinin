@@ -1,0 +1,27 @@
+# Только файлы, необходимые для локального запуска.
+**
+!Dockerfile
+!requirements.txt
+!app.py
+!library.py
+!staff_views.py
+!data/
+data/**
+!data/staff_seed.json
+!data/priznaki.csv
+!results/
+results/**
+!results/metrics.json
+!results/model.joblib
+
+!launch.py
+!planning.py
+!portal.py
+!selection_model.py
+!data/editions.json
+!results/selection.csv
+!.streamlit/
+!.streamlit/config.toml
+
+!galaxy.py
+!metric_details.py
