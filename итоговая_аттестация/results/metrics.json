@@ -1,0 +1,117 @@
+{
+  "as_of": "2026-12-02",
+  "selected_model": "Случайный лес",
+  "threshold": 0.45917531382368154,
+  "splits": {
+    "train": {
+      "count": 54,
+      "positives": 7,
+      "first": "2025-12-23",
+      "last": "2026-06-17"
+    },
+    "validation": {
+      "count": 15,
+      "positives": 3,
+      "first": "2026-07-01",
+      "last": "2026-07-25"
+    },
+    "test": {
+      "count": 20,
+      "positives": 15,
+      "first": "2026-08-06",
+      "last": "2026-08-27"
+    }
+  },
+  "test": {
+    "precision": 0.6666666666666666,
+    "recall": 0.26666666666666666,
+    "f1": 0.38095238095238093,
+    "average_precision": 0.7219977299389064,
+    "accuracy": 0.35,
+    "confusion_matrix": [
+      [
+        3,
+        2
+      ],
+      [
+        11,
+        4
+      ]
+    ],
+    "alert_count": 6,
+    "top_k": 5,
+    "top_k_hits": 4
+  },
+  "models": [
+    {
+      "model": "Логистическая регрессия",
+      "threshold": 0.005947419379681184,
+      "validation_f1": 0.375,
+      "validation_average_precision": 0.22692307692307695
+    },
+    {
+      "model": "Случайный лес",
+      "threshold": 0.45917531382368154,
+      "validation_f1": 0.6666666666666666,
+      "validation_average_precision": 0.4888888888888888
+    }
+  ],
+  "baseline": {
+    "name": "Доля прошлых просрочек читателя",
+    "threshold": 0.3333333333333333,
+    "precision": 0.8333333333333334,
+    "recall": 0.3333333333333333,
+    "f1": 0.47619047619047616,
+    "average_precision": 0.8026984126984127,
+    "accuracy": 0.45,
+    "confusion_matrix": [
+      [
+        4,
+        1
+      ],
+      [
+        10,
+        5
+      ]
+    ],
+    "alert_count": 6,
+    "top_k": 5,
+    "top_k_hits": 4
+  },
+  "feature_columns": [
+    "zhanr",
+    "tema",
+    "v_predpochteniyah",
+    "prior_reader_loans",
+    "prior_reader_known",
+    "prior_reader_late",
+    "prior_book_loans",
+    "prior_book_mean_rating"
+  ],
+  "numerical_features": [
+    "v_predpochteniyah",
+    "prior_reader_loans",
+    "prior_reader_known",
+    "prior_reader_late",
+    "prior_book_loans",
+    "prior_book_mean_rating"
+  ],
+  "categorical_features": [
+    "zhanr",
+    "tema"
+  ],
+  "due_date_baseline": {
+    "name": "Ближайший срок возврата",
+    "top_k": 5,
+    "top_k_hits": 4
+  },
+  "test_outcomes": {
+    "on_time_returned": 5,
+    "late_returned": 0,
+    "open_overdue": 15
+  },
+  "excluded_unknown_at_cutoff": {
+    "train": 4,
+    "validation": 3
+  }
+}

@@ -1,0 +1,12 @@
+.venv/
+.env
+.streamlit/secrets.toml
+__pycache__/
+.ipynb_checkpoints/
+*.pyc
+*.dump
+*.tar
+.library-data/
+.runtime/
+
+*.demo-key

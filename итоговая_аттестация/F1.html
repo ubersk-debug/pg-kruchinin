@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Как рассчитана F1 · Умная библиотека</title>
+<style>
+*{box-sizing:border-box}body{background:#081525;color:#eff7ff;font:18px/1.53 "Segoe UI",sans-serif;margin:auto;width:min(1020px,93%);padding:36px 0 56px}h1,h2,h3{line-height:1.16}h1{font-size:clamp(32px,5vw,52px);margin:.42em 0}h2{font-size:clamp(24px,3vw,30px);margin:1.3em 0 .4em}small,b,summary,h3{color:#69e4d3}small{font-weight:bold;letter-spacing:.11em}a{color:#98dcff;text-underline-offset:4px}nav{display:flex;flex-wrap:wrap;gap:12px 26px;margin:20px 0}p{margin:10px 0}section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin-top:16px}article,details{padding:18px 22px;background:#102338;border:1px solid #2d495e;border-radius:14px}h3{margin:2px 0 10px;font-size:21px}article p{font-size:17px}strong{font-variant-numeric:tabular-nums;color:#fff;font-size:22px}summary{cursor:pointer;font-weight:600}details{margin:15px 0}code{color:#9df6e3;overflow-wrap:anywhere}footer{margin-top:30px;color:#a8bed2;font-size:15px}li{margin:8px 0}ol{padding-left:22px}nav a{font-weight:600} @media(max-width:720px){section{grid-template-columns:1fr}body{font-size:16px}article,details{padding:15px}}@media print{body{width:100%;font-size:12pt;padding:0}*{color:black!important;background:white!important}article{break-inside:avoid}nav{display:none}}
+</style></head><body>
+<small>УМНАЯ БИБЛИОТЕКА　 /　 СЛАЙДЫ 4 И 5</small>
+<h1>Как я сравнил прогнозы просрочки</h1>
+<p>Для библиотекаря важны два вопроса. Сколько напоминаний уйдёт зря? Сколько просрочек останется без внимания? Я выбрал F1, чтобы учесть обе ошибки при сравнении моделей.</p>
+<nav><a href="index.html#f1-results">Таблицы из блокнота</a><a href="Анализ.ipynb" download>Скачать Анализ.ipynb</a><a href="results/metrics.json">Результаты расчёта</a><a href="index.html#f1-code">Код обучения</a></nav>
+<h2>Как читать F1</h2>
+<p><b>Точность</b> показывает, какая доля сигналов подтвердилась. <b>Полнота</b> показывает, какую долю всех просрочек удалось обнаружить. F1 — их среднее гармоническое. Чем ближе обе оценки к единице, тем выше F1.</p>
+<p><b>F1 = 2 × верные сигналы / (все сигналы + все фактические просрочки).</b></p>
+<h2>Выбор модели на 15 выдачах</h2>
+<p>Я обучил модели на 54 более ранних выдачах. Для каждой модели выбрал порог с максимальной F1 на следующих 15 выдачах. Три из этих книг задержали.</p>
+<section>
+<article><h3>Случайный лес</h3><p>3 сигнала, из них 2 верных. Одна ложная тревога и одна пропущенная просрочка.</p><p>Точность 2/3. Полнота 2/3.</p><strong>2 × 2 / (3 + 3) = 0,667</strong></article>
+<article><h3>Логистическая регрессия</h3><p>13 сигналов, из них 3 верных. Десять ложных тревог. Пропущенных просрочек нет.</p><p>Точность 3/13. Полнота 3/3.</p><strong>2 × 3 / (13 + 3) = 0,375</strong></article>
+</section>
+<p>Лес дал на девять ложных тревог меньше, но пропустил одну просрочку. По выбранной метрике он оказался лучше регрессии на этапе подбора.</p>
+<details><summary>Что означают 200 деревьев, глубина 3 и минимум 3 записи в листе?</summary>
+<p>Я задал эти параметры до обучения. Лес усредняет оценки 200 деревьев. В каждом дереве от корня до ответа проходит не больше трёх разбиений. В конечной группе должно остаться не меньше трёх обучающих примеров. Так я ограничил сложность деревьев на небольшой выборке. Эти настройки не являются значениями F1.</p>
+<p>На проверочной части лесу подошёл порог 0,459175, регрессии — 0,005947. В обоих случаях сигнал возникает, когда оценка не ниже своего порога.</p></details>
+<h2>Проверка на 20 более поздних выдачах</h2>
+<p>Здесь уже 15 просрочек. Порог леса оставил прежним. Для сравнения взял простое правило, основанное на доле прошлых просрочек читателя. Оба способа дали по шесть сигналов.</p>
+<section>
+<article><h3>Случайный лес</h3><p>4 верных сигнала, 2 ложные тревоги и 11 пропущенных просрочек.</p><strong>2 × 4 / (6 + 15) = 0,381</strong></article>
+<article><h3>Правило по истории читателя</h3><p>5 верных сигналов, 1 ложная тревога и 10 пропущенных просрочек.</p><strong>2 × 5 / (6 + 15) = 0,476</strong></article>
+</section>
+<p>При одинаковом числе напоминаний простое правило нашло на одну просрочку больше. Поэтому в приложении я оставил оба способа сортировки. Фактический долг определяется по дате возврата.</p>
+<h2>Где проверить расчёт</h2>
+<ol><li>В <a href="index.html#f1-results">разделе «Обучение и общий поздний тест»</a> откройте результат ячейки <code>In [3]</code>. В первой таблице смотрите столбец <code>validation_f1</code>, во второй — строку <code>f1</code>.</li>
+<li>В <a href="index.html#f1-code">train.py</a> функция <code>run</code> обучает модели и выбирает лучшую. Функция <code>choose_threshold</code> подбирает порог, а <code>evaluate</code> рассчитывает метрики на тесте.</li>
+<li>В файле <a href="results/metrics.json">results/metrics.json</a> раздел <code>models</code> содержит оценки на этапе выбора. В разделах <code>test</code> и <code>baseline</code> сохранены результаты теста.</li></ol>
+<p>На занятии «Введение в классический ML. Метрики» мы разбирали, как F1 объединяет точность и полноту. Объяснение начинается на 01:34:39 вебинара.</p>
+<footer>Кручинин Станислав Владимирович · Университет Иннополис · 2026</footer>
+</body></html>
