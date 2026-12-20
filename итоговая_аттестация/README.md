@@ -7,14 +7,14 @@
 
 [Основная видеозащита · 5 мин 59 с](https://youtu.be/iOodRxMxNto) · [Полная запись · 10 мин 55 с](https://youtu.be/XGPO20iWJhU)
 
-[Презентация PowerPoint](<Умная библиотека.pptx>) · [Ноутбук с расчётами](<Анализ.ipynb>) · [Код проекта](https://github.com/ubersk-debug/itogovaya-attestatsiya) · [Сайт библиотеки](https://umnaya-biblioteka-sk.duckdns.org/)
+[Презентация PowerPoint](<Умная библиотека.pptx>) · [Ноутбук с расчётами](<Анализ.ipynb>) · [Код проекта](https://github.com/ubersk-debug/pg-kruchinin/tree/master/итоговая_аттестация) · [Сайт библиотеки](https://umnaya-biblioteka-sk.duckdns.org/)
 
 ### Скачать приложение для Windows 10 и 11 x64
 
 | Версия | Что входит |
 | --- | --- |
-| [Полная версия ZIP](https://github.com/ubersk-debug/itogovaya-attestatsiya/releases/download/v1.0/smart-library-full.zip) | Приложение, данные, презентация, ноутбук и готовая среда Python. Запускается без интернета. |
-| [Лёгкая версия ZIP](https://github.com/ubersk-debug/itogovaya-attestatsiya/releases/download/v1.0/smart-library-light.zip) | Те же материалы без среды Python. При первом запуске Python и библиотеки загрузятся через интернет. |
+| [Полная версия ZIP](https://github.com/ubersk-debug/pg-kruchinin/releases/download/v1.0/smart-library-full.zip) | Приложение, данные, презентация, ноутбук и готовая среда Python. Запускается без интернета. |
+| [Лёгкая версия ZIP](https://github.com/ubersk-debug/pg-kruchinin/releases/download/v1.0/smart-library-light.zip) | Те же материалы без среды Python. При первом запуске Python и библиотеки загрузятся через интернет. |
 
 Распакуйте выбранный ZIP в отдельную папку и дважды нажмите **«Открыть библиотеку.cmd»**. Для просмотра презентации и расчётов откройте **index.html** в той же папке.
 
